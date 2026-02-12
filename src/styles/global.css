@@ -1,0 +1,412 @@
+/* ===================================
+   GLOBAL STYLES - Consolidated from index.css and App.css
+   =================================== */
+
+/* CSS Variables & Root Styles */
+:root {
+  font-family: system-ui, Avenir, Helvetica, Arial, sans-serif;
+  line-height: 1.5;
+  font-weight: 400;
+
+  color-scheme: light dark;
+  color: rgba(255, 255, 255, 0.87);
+  background-color: #242424;
+
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+
+  /* Custom CSS Variables for consistent theming */
+  --primary-color: #3b82f6;
+  --primary-hover: #2563eb;
+  --primary-light: #60a5fa;
+  --dark-bg: #333333;
+  --dark-hover: #555555;
+  --gray-bg: #808080;
+  --text-white: #ffffff;
+  --text-light: #888;
+}
+
+/* Base Element Styles */
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  padding: 0;
+  min-width: 320px;
+  min-height: 100vh;
+  overflow-x: hidden;
+}
+
+#root {
+  width: 100%;
+  min-height: 100vh;
+}
+
+a {
+  font-weight: 500;
+  color: var(--primary-color);
+  text-decoration: inherit;
+}
+
+a:hover {
+  color: var(--primary-hover);
+}
+
+h1 {
+  font-size: 3.2em;
+  line-height: 1.1;
+}
+
+button {
+  border-radius: 8px;
+  border: 1px solid transparent;
+  padding: 0.6em 1.2em;
+  font-size: 1em;
+  font-weight: 500;
+  font-family: inherit;
+  background-color: #1a1a1a;
+  cursor: pointer;
+  transition: border-color 0.25s;
+}
+
+button:hover {
+  border-color: var(--primary-color);
+}
+
+button:focus,
+button:focus-visible {
+  outline: 4px auto -webkit-focus-ring-color;
+}
+
+/* ===================================
+   LAYOUT COMPONENTS
+   =================================== */
+
+/* Main App Layout - removed to prevent conflicts with page layouts */
+
+/* Layout Container */
+.layout-container {
+  height: 100vh;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+
+.layout-main {
+  flex: 1;
+  width: 100%;
+  overflow: hidden;
+}
+
+/* ===================================
+   NAVIGATION STYLES
+   =================================== */
+
+.navbar {
+  background-color: var(--dark-bg);
+  padding: clamp(0.5rem, 2vw, 1rem) clamp(1rem, 4vw, 2rem);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-shrink: 0;
+}
+
+.navbar-brand {
+  color: var(--text-white);
+  font-size: clamp(1rem, 4vw, 1.3rem);
+  font-weight: 600;
+}
+
+.navbar-links {
+  display: flex;
+  gap: clamp(1rem, 3vw, 2rem);
+}
+
+.navbar-link {
+  color: var(--text-white);
+  text-decoration: none;
+  font-size: clamp(0.9rem, 3vw, 1.1rem);
+  font-weight: 500;
+  padding: clamp(0.3rem, 1vw, 0.5rem) clamp(0.5rem, 2vw, 1rem);
+  border-radius: 4px;
+  transition: background-color 0.3s;
+}
+
+.navbar-link:hover {
+  background-color: var(--dark-hover);
+}
+
+.navbar-link.active {
+  background-color: #4a5568;
+  color: #ffffff;
+  font-weight: 600;
+  position: relative;
+}
+
+.navbar-link.active::after {
+  content: '';
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  height: 2px;
+  background-color: #fbbf24;
+  border-radius: 1px;
+}
+
+/* Hamburger Menu Styles */
+.navbar-toggle {
+  display: none;
+  flex-direction: column;
+  justify-content: space-between;
+  width: 30px;
+  height: 21px;
+  background: transparent;
+  border: none;
+  cursor: pointer;
+  padding: 0;
+  z-index: 1001;
+}
+
+.hamburger-line {
+  width: 100%;
+  height: 3px;
+  background-color: var(--text-white);
+  border-radius: 2px;
+  transition: all 0.3s ease;
+  transform-origin: center;
+}
+
+.hamburger-line.open:nth-child(1) {
+  transform: rotate(45deg) translate(5px, 5px);
+}
+
+.hamburger-line.open:nth-child(2) {
+  opacity: 0;
+}
+
+.hamburger-line.open:nth-child(3) {
+  transform: rotate(-45deg) translate(7px, -6px);
+}
+
+/* ===================================
+   FOOTER STYLES
+   =================================== */
+
+.footer {
+  background-color: var(--dark-bg);
+  color: var(--text-white);
+  text-align: center;
+  padding: clamp(0.8rem, 3vw, 1.5rem);
+  margin-top: auto;
+  flex-shrink: 0;
+}
+
+.footer-text {
+  margin: 0;
+  font-size: clamp(0.8rem, 2.5vw, 0.9rem);
+}
+
+/* ===================================
+   PAGE STYLES
+   =================================== */
+
+.page-container {
+  background-color: var(--gray-bg);
+  height: 100vh;
+  margin: 0;
+  padding: 1rem;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  width: 100%;
+  box-sizing: border-box;
+  overflow: hidden;
+}
+
+.page-title {
+  color: var(--text-white);
+  font-size: clamp(1.5rem, 5vw, 3rem);
+  margin-bottom: clamp(0.5rem, 2vw, 1rem);
+  text-align: center;
+  line-height: 1.2;
+}
+
+.page-description {
+  color: var(--text-white);
+  font-size: clamp(1rem, 3vw, 1.3rem);
+  text-align: center;
+  max-width: clamp(300px, 80vw, 800px);
+  line-height: 1.4;
+}
+
+/* ===================================
+   UTILITY CLASSES
+   =================================== */
+
+.logo {
+  height: 6em;
+  padding: 1.5em;
+  will-change: filter;
+  transition: filter 300ms;
+}
+
+.logo:hover {
+  filter: drop-shadow(0 0 2em #3b82f6aa);
+}
+
+.logo.react:hover {
+  filter: drop-shadow(0 0 2em #10b981aa);
+}
+
+.card {
+  padding: 2em;
+}
+
+.read-the-docs {
+  color: var(--text-light);
+}
+
+/* ===================================
+   ANIMATIONS
+   =================================== */
+
+@keyframes logo-spin {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  a:nth-of-type(2) .logo {
+    animation: logo-spin infinite 20s linear;
+  }
+}
+
+/* ===================================
+   RESPONSIVE DESIGN & THEMING
+   =================================== */
+
+@media (prefers-color-scheme: light) {
+  :root {
+    color: #213547;
+    background-color: #ffffff;
+  }
+  a:hover {
+    color: var(--primary-light);
+  }
+  button {
+    background-color: #f9f9f9;
+  }
+}
+
+/* Responsive adjustments */
+@media (max-width: 768px) {
+  .navbar {
+    position: relative;
+    padding: 1rem;
+  }
+
+  .navbar-toggle {
+    display: flex;
+  }
+
+  .navbar-links {
+    position: absolute;
+    top: 100%;
+    left: 0;
+    right: 0;
+    background-color: var(--dark-bg);
+    flex-direction: column;
+    gap: 0;
+    padding: 0;
+    max-height: 0;
+    overflow: hidden;
+    transition: max-height 0.3s ease, padding 0.3s ease;
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+  }
+
+  .navbar-links.open {
+    max-height: 200px;
+    padding: 1rem;
+  }
+
+  .navbar-link {
+    width: 100%;
+    text-align: center;
+    padding: 0.8rem;
+    border-radius: 0;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+  }
+
+  .navbar-link.active {
+    background-color: #4a5568;
+    border-left: 3px solid #fbbf24;
+    padding-left: calc(0.8rem - 3px);
+  }
+
+  .navbar-link.active::after {
+    display: none;
+  }
+
+  .navbar-link:last-child {
+    border-bottom: none;
+  }
+
+  .page-container {
+    padding: 0.5rem;
+  }
+
+  .page-title {
+    font-size: clamp(1.2rem, 6vw, 2rem);
+  }
+
+  .page-description {
+    font-size: clamp(0.9rem, 4vw, 1.1rem);
+    padding: 0 0.5rem;
+  }
+}
+
+@media (max-width: 480px) {
+  .navbar {
+    padding: 0.8rem 1rem;
+  }
+
+  .navbar-brand {
+    font-size: 1.1rem;
+  }
+
+  .navbar-toggle {
+    width: 25px;
+    height: 18px;
+  }
+
+  .hamburger-line {
+    height: 2.5px;
+  }
+
+  .navbar-links.open {
+    padding: 0.8rem;
+  }
+
+  .navbar-link {
+    padding: 0.6rem;
+    font-size: 0.9rem;
+  }
+
+  .page-container {
+    padding: 0.3rem;
+  }
+
+  .footer {
+    padding: 0.5rem;
+  }
+}
